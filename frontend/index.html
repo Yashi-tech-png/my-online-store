@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Awesome Store</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🛍️ Welcome to My Online Store!</h1>
+        <p>Browse our amazing products below:</p>
+        
+        <div id="products" class="products-grid">
+            <div class="product-card">
+                <h3>Awesome T-Shirt</h3>
+                <p>Comfortable cotton t-shirt</p>
+                <p class="price">$25</p>
+                <button onclick="addToCart(1, 'Awesome T-Shirt', 25)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <h3>Cool Coffee Mug</h3>
+                <p>Perfect for your morning coffee</p>
+                <p class="price">$15</p>
+                <button onclick="addToCart(2, 'Cool Coffee Mug', 15)">Add to Cart</button>
+            </div>
+            <div class="product-card">
+                <h3>Stylish Notebook</h3>
+                <p>Write down your ideas</p>
+                <p class="price">$12</p>
+                <button onclick="addToCart(3, 'Stylish Notebook', 12)">Add to Cart</button>
+            </div>
+        </div>
+        
+        <div class="cart-section">
+            <h2>🛒 Your Cart</h2>
+            <button onclick="viewCart()">View Cart</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        function addToCart(id, name, price) {
+            cart.push({ id, name, price });
+            alert(`✅ Added ${name} to cart!`);
+        }
+
+        function viewCart() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+            } else {
+                let cartItems = '🛒 Your Cart:\n\n';
+                let total = 0;
+                cart.forEach(item => {
+                    cartItems += `• ${item.name}: $${item.price}\n`;
+                    total += item.price;
+                });
+                cartItems += `\n💰 Total: $${total}`;
+                alert(cartItems);
+            }
+        }
+    </script>
+</body>
+</html>
